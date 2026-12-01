@@ -1,8 +1,8 @@
 class SwiftSim < Formula
   desc "Build and test iPhone apps from a Mac-hosted coding agent"
   homepage "https://github.com/Miguelosaurus/Swift-Sim"
-  url "https://github.com/Miguelosaurus/Swift-Sim/releases/download/v0.6.19/swift-sim-0.6.19.tar.gz"
-  sha256 "e1749eaccc5cf591d20e3f3d6a8896c6c2ef0fa42cda477a910e00d2d8304665"
+  url "https://github.com/Miguelosaurus/Swift-Sim/releases/download/v0.6.20/swift-sim-0.6.20.tar.gz"
+  sha256 "ec73620282ee0224edc50eee7f133628fa5d80b4e1b0b5e5562b8d2adefa8957"
   license "Apache-2.0"
 
   depends_on "cloudflared"
