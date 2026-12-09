@@ -1,8 +1,8 @@
 class SwiftSim < Formula
   desc "Build and test iPhone apps from a Mac-hosted coding agent"
   homepage "https://github.com/Miguelosaurus/Swift-Sim"
-  url "https://github.com/Miguelosaurus/Swift-Sim/releases/download/v0.6.21/swift-sim-0.6.21.tar.gz"
-  sha256 "dc54684f1974e3b90dc49406535a914ac858e6d7bdc30b90d7508c5ec0a3b57a"
+  url "https://github.com/Miguelosaurus/Swift-Sim/releases/download/v0.6.22/swift-sim-0.6.22.tar.gz"
+  sha256 "743f09587f2432cba5c2a03fda8d3315bddcbcbfcb28fcef2a037971b2941e98"
   license "Apache-2.0"
 
   depends_on "cloudflared"
@@ -37,9 +37,11 @@ class SwiftSim < Formula
   private
 
   def write_launcher(name, script)
+    # Swift Sim uses the explicit package root to select Homebrew service management.
     (bin/name).write <<~SH
       #!/bin/bash
       export PATH="#{Formula["node@24"].opt_bin}:#{Formula["cloudflared"].opt_bin}:$PATH"
+      export SWIFT_SIM_MARKETPLACE_ROOT="#{opt_libexec}"
       exec "#{Formula["node@24"].opt_bin}/node" "#{libexec}/#{script}" "$@"
     SH
   end
